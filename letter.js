@@ -10,7 +10,7 @@ window.LETTER_CONFIG = {
   title: "The Closest Stranger",
   subtitle: "A few words from my heart",
   trackName: "Golden Brown",
-  audioFile: "audio/golden-brown.mp3",
+  audioFile: "Golden%20Brown.mp3",
   signoff: "With love, Priyanshu ♡",
   stanzas: [
     `There are two countries between us,
