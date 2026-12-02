@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff3f7">
+<title>A letter from Priyanshu's heart</title>
+<style>
+:root{--pink:#d982a5;--deep:#9d5574;--ink:#704d5c;--muted:#a77e8e;--paper:#fffafd;--line:#f2dce6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 15% 10%,#fff 0,#fff5f8 42%,#fbeaf1 100%);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button{font:inherit}
+.screen{min-height:100svh;display:grid;place-items:center;padding:28px 18px}
+.envelope{width:min(100%,440px);text-align:center;padding:38px 25px 34px;background:rgba(255,255,255,.78);border:1px solid #f3dce6;border-radius:28px;box-shadow:0 18px 55px #c98ba51c}
+.heart{font-size:34px;color:#d98aa8;margin-bottom:14px}
+.kicker{font:11px/1.4 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#bd8a9f}
+h1{font-size:clamp(30px,8vw,42px);font-weight:normal;font-style:italic;color:var(--deep);line-height:1.15;margin:15px 0 9px}
+.from{font-size:19px;color:#b66f8e;margin:0 0 14px}
+.sub{font-size:14px;line-height:1.7;color:var(--muted);margin:0 auto 26px;max-width:290px}
+.open{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(135deg,#e9a9c0,#d985a5);color:white;box-shadow:0 8px 22px #d985a544;cursor:pointer;transition:transform .2s}
+.open:active{transform:scale(.97)}
+.hint{font:11px Arial,sans-serif;color:#b894a3;margin-top:16px}
+#letter{display:none;padding:35px 17px 75px}
+.paper{max-width:690px;margin:auto;padding:clamp(25px,6vw,55px);background:rgba(255,255,255,.88);border:1px solid #f2dce6;border-radius:22px;box-shadow:0 18px 55px #c98ba51c}
+.letter-top{text-align:center;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:30px}
+.letter-top h2{font-size:clamp(27px,7vw,37px);font-style:italic;font-weight:normal;color:var(--deep);margin:9px 0}
+.letter-top p{font:11px Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:#bd8a9f}
+#poem{font-size:18px;line-height:1.95;white-space:pre-line;text-align:center}
+.stanza{margin:0 auto 27px;max-width:560px;opacity:0;transform:translateY(13px);transition:opacity 1.15s ease,transform 1.15s ease}
+.stanza.visible{opacity:1;transform:translateY(0)}
+.closing{text-align:center;color:#bd7896;font-style:italic;margin-top:35px}
+.player{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(calc(100% - 28px),430px);display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fffdfefa;border:1px solid #f0d8e3;border-radius:18px;box-shadow:0 8px 30px #9d557422;z-index:5}
+.play{width:38px;height:38px;border:0;border-radius:50%;background:#e8a7bf;color:white;font-size:16px;cursor:pointer;flex:none}
+.track{min-width:0;flex:1}
+.track strong{display:block;font:12px Arial,sans-serif;color:#9d5574}
+.track span{display:block;font:11px Arial,sans-serif;color:#b894a3;margin-top:3px}
+.volume{width:65px;accent-color:#d982a5}
+.note{max-width:690px;margin:20px auto 0;text-align:center;color:#b18b9a;font:11px/1.6 Arial,sans-serif}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stanza{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="screen" id="intro">
+  <div class="envelope">
+    <div class="heart">♡</div>
+    <div class="kicker">A little something for you</div>
+    <h1>You've got a letter!</h1>
+    <p class="from" id="fromLine">From Priyanshu's heart ♡</p>
+    <p class="sub" id="introLine">Some feelings are easier to write than to say.</p>
+    <button class="open" id="openBtn">Open your letter&nbsp; ♡</button>
+    <div class="hint">Best read with your sound on</div>
+  </div>
+</section>
+
+<section id="letter">
+  <article class="paper">
+    <header class="letter-top">
+      <div class="heart">♡</div>
+      <p id="eyebrow">A letter across the distance</p>
+      <h2 id="letterTitle">The Closest Stranger</h2>
+      <p id="letterSubtitle">A few words from my heart</p>
+    </header>
+    <div id="poem"></div>
+    <div class="closing" id="signoff">With love, Priyanshu ♡</div>
+  </article>
+  <p class="note">Take your time. There's no hurry to reach the end. ♡</p>
+</section>
+</main>
+
+<div class="player" id="player" hidden>
+  <button class="play" id="playBtn" aria-label="Pause music">Ⅱ</button>
+  <div class="track"><strong id="trackName">A song for this letter</strong><span id="trackStatus">Now playing</span></div>
+  <input class="volume" id="volume" type="range" min="0" max="1" step=".05" value=".65" aria-label="Volume">
+</div>
+<audio id="audio" preload="metadata" loop></audio>
+
+<script src="letter.js"></script>
+<script>
+const cfg = window.LETTER_CONFIG || {};
+const $ = id => document.getElementById(id);
+$("fromLine").textContent = cfg.fromLine || "From Priyanshu's heart ♡";
+$("introLine").textContent = cfg.introLine || "Some feelings are easier to write than to say.";
+$("eyebrow").textContent = cfg.eyebrow || "A letter across the distance";
+$("letterTitle").textContent = cfg.title || "The Closest Stranger";
+$("letterSubtitle").textContent = cfg.subtitle || "A few words from my heart";
+$("signoff").textContent = cfg.signoff || "With love, Priyanshu ♡";
+$("trackName").textContent = cfg.trackName || "A song for this letter";
+
+const poem = $("poem");
+(cfg.stanzas || []).forEach((lines, i) => {
+  const p = document.createElement("p");
+  p.className = "stanza";
+  p.textContent = lines;
+  poem.appendChild(p);
+});
+
+const audio = $("audio");
+if (cfg.audioFile) audio.src = cfg.audioFile;
+$("volume").addEventListener("input", e => audio.volume = Number(e.target.value));
+audio.volume = .65;
+
+const player = $("player");
+const playBtn = $("playBtn");
+function syncPlayer(){
+  playBtn.textContent = audio.paused ? "▶" : "Ⅱ";
+  playBtn.setAttribute("aria-label", audio.paused ? "Play music" : "Pause music");
+  $("trackStatus").textContent = audio.paused ? "Music paused" : "Now playing";
+}
+playBtn.addEventListener("click", async () => {
+  if(audio.paused){try{await audio.play()}catch(e){$("trackStatus").textContent="Add your MP3 to the audio folder";}}
+  else audio.pause();
+  syncPlayer();
+});
+audio.addEventListener("play",syncPlayer);
+audio.addEventListener("pause",syncPlayer);
+
+$("openBtn").addEventListener("click", async () => {
+  $("intro").style.display = "none";
+  $("letter").style.display = "block";
+  player.hidden = false;
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(cfg.audioFile){
+    try{await audio.play()}catch(e){$("trackStatus").textContent="Tap ▶ to start the music";}
+  } else {
+    $("trackStatus").textContent = "Add an MP3 in the audio folder";
+  }
+  syncPlayer();
+  document.querySelectorAll(".stanza").forEach(el => observer.observe(el));
+});
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+</script>
+</body>
+</html>
