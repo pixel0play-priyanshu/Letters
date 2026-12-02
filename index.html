@@ -9,8 +9,22 @@
 :root{--pink:#d982a5;--deep:#9d5574;--ink:#704d5c;--muted:#a77e8e;--paper:#fffafd;--line:#f2dce6}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+<script async src="https://tenor.com/embed.js"></script>
 body{margin:0;background:radial-gradient(circle at 15% 10%,#fff 0,#fff5f8 42%,#fbeaf1 100%);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
 button{font:inherit}
+.knight-gif {
+  width: min(100%, 320px);
+  margin: 30px auto;
+  opacity: 0;
+  animation: knightFade 2s ease forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes knightFade {
+  to {
+    opacity: 1;
+  }
+}
 .screen{min-height:100svh;display:grid;place-items:center;padding:28px 18px}
 .envelope{width:min(100%,440px);text-align:center;padding:38px 25px 34px;background:rgba(255,255,255,.78);border:1px solid #f3dce6;border-radius:28px;box-shadow:0 18px 55px #c98ba51c}
 .heart{font-size:34px;color:#d98aa8;margin-bottom:14px}
@@ -45,6 +59,17 @@ h1{font-size:clamp(30px,8vw,42px);font-weight:normal;font-style:italic;color:var
 <section class="screen" id="intro">
   <div class="envelope">
     <div class="heart">♡</div>
+    <div class="knight-gif">
+      <div class="tenor-gif-embed"
+       data-postid="18205839647851755039"
+       data-share-method="host"
+       data-aspect-ratio="0.564257"
+       data-width="100%">
+        <a href="https://tenor.com/view/knight-defeat-knight-sunrise-knight-gif-18205839647851755039">
+          Knight GIF
+        </a>
+      </div>
+    </div>
     <div class="kicker">A little something for you</div>
     <h1>You've got a letter!</h1>
     <p class="from" id="fromLine">From Priyanshu's heart ♡</p>
